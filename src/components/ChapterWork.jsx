@@ -344,18 +344,20 @@ function WaveguideStage({ copy, onOpenLightbox }) {
 
   const gallery = [
     { src: PROFILE.media.labBench, caption: 'Microwave Waveguide Bench, Twin Pyramidal Horn Antennas & Trainer Consoles (UPI Purwakarta)' },
+    { src: PROFILE.media.waveguideAssembly, caption: 'Waveguide Components, Protective Hard Case, Twin Horn Antennas & Schematic Reference' },
     { src: PROFILE.media.labDemo, caption: 'Laboratory Tour Exhibition: Live Microwave Waveguide & Horn Antenna Demonstration' },
     { src: PROFILE.media.waveguideTeam, caption: 'Telecommunication Systems Lab Team & Microwave Waveguide Setup at UPI Purwakarta' },
   ];
 
-  const viewIdx = view === 'bench' ? 0 : view === 'demo' ? 1 : 2;
+  const tabOrder = ['bench', 'assembly', 'demo', 'team'];
+  const viewIdx = Math.max(0, tabOrder.indexOf(view));
   const activeImg = gallery[viewIdx];
 
   return (
     <div className="wg-stage-inner">
       <div className="ws-subbar">
         <div className="ws-seg-group">
-          {['bench', 'demo', 'team'].map((tab) => (
+          {tabOrder.map((tab) => (
             <button
               key={tab}
               type="button"
@@ -384,7 +386,7 @@ function WaveguideStage({ copy, onOpenLightbox }) {
         <img
           src={activeImg.src}
           alt={activeImg.caption}
-          style={view === 'team' ? { objectFit: 'contain', background: '#090C11' } : undefined}
+          style={view === 'team' || view === 'assembly' ? { objectFit: 'contain', background: '#090C11' } : undefined}
         />
       </button>
 
