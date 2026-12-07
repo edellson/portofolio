@@ -30,6 +30,7 @@ export const PROFILE = {
     portraitColor: asset('media/portrait.jpg'),
     labDemo: asset('media/lab-demo.jpg'),
     labBench: asset('media/lab-bench.jpg'),
+    waveguideTeam: asset('media/waveguide-team.jpg'),
     pkmCibatu: asset('media/pkm-cibatu.jpg'),
     icdsgRevision: asset('media/icdsg-revision.jpg'),
     slottedDesign: asset('media/slotted-design.jpg'),
@@ -403,7 +404,7 @@ export const COPY = {
       openDoi: 'Open DOI ↗',
       rfTabs: { bench: 'Live Pipe', schematic: 'Schematic', photos: 'Lab Photos' },
       rfHint: 'Drag the probe directly along the 30 cm aluminum slot',
-      wgTabs: { bench: 'Bench Hardware', demo: 'Live Exhibition' },
+      wgTabs: { bench: 'Bench Hardware', demo: 'Live Exhibition', team: 'Lab Team' },
       wgParts: [
         { id: 'horns', label: 'Twin Horn Antennas', note: 'Opposed pyramidal horn antennas demonstrating microwave transmission, alignment, and reception across free space.' },
         { id: 'rail', label: 'Waveguide & Attenuator', note: 'Rectangular metallic waveguide sections with rotary variable attenuator dials controlling signal amplitude.' },
@@ -610,7 +611,7 @@ export const COPY = {
       openDoi: 'Buka DOI ↗',
       rfTabs: { bench: 'Pipa Live', schematic: 'Skema Alat', photos: 'Foto Lab' },
       rfHint: 'Seret probe langsung di sepanjang slot aluminium 30 cm',
-      wgTabs: { bench: 'Perangkat Bench', demo: 'Pameran Lab' },
+      wgTabs: { bench: 'Perangkat Bench', demo: 'Pameran Lab', team: 'Tim Lab' },
       wgParts: [
         { id: 'horns', label: 'Antena Horn Kembar', note: 'Sepasang antena horn piramidal berhadapan untuk mendemonstrasikan transmisi, arah pancar, dan penerimaan gelombang mikro.' },
         { id: 'rail', label: 'Waveguide & Atenuator', note: 'Jalur rectangular waveguide logam dilengkapi dial atenuator putar untuk mengatur pelemahan daya sinyal.' },

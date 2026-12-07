@@ -345,32 +345,32 @@ function WaveguideStage({ copy, onOpenLightbox }) {
   const gallery = [
     { src: PROFILE.media.labBench, caption: 'Microwave Waveguide Bench, Twin Pyramidal Horn Antennas & Trainer Consoles (UPI Purwakarta)' },
     { src: PROFILE.media.labDemo, caption: 'Laboratory Tour Exhibition: Live Microwave Waveguide & Horn Antenna Demonstration' },
+    { src: PROFILE.media.waveguideTeam, caption: 'Telecommunication Systems Lab Team & Microwave Waveguide Setup at UPI Purwakarta' },
   ];
+
+  const viewIdx = view === 'bench' ? 0 : view === 'demo' ? 1 : 2;
+  const activeImg = gallery[viewIdx];
 
   return (
     <div className="wg-stage-inner">
       <div className="ws-subbar">
         <div className="ws-seg-group">
-          <button
-            type="button"
-            className={`ws-seg-btn ${view === 'bench' ? 'is-active' : ''}`}
-            onClick={() => setView('bench')}
-          >
-            {copy.wgTabs.bench}
-          </button>
-          <button
-            type="button"
-            className={`ws-seg-btn ${view === 'demo' ? 'is-active' : ''}`}
-            onClick={() => setView('demo')}
-          >
-            {copy.wgTabs.demo}
-          </button>
+          {['bench', 'demo', 'team'].map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              className={`ws-seg-btn ${view === tab ? 'is-active' : ''}`}
+              onClick={() => setView(tab)}
+            >
+              {copy.wgTabs[tab]}
+            </button>
+          ))}
         </div>
 
         <button
           type="button"
           className="ws-text-btn"
-          onClick={() => onOpenLightbox(gallery, view === 'bench' ? 0 : 1)}
+          onClick={() => onOpenLightbox(gallery, viewIdx)}
         >
           {copy.viewGallery}
         </button>
@@ -379,11 +379,12 @@ function WaveguideStage({ copy, onOpenLightbox }) {
       <button
         type="button"
         className="ws-photo-stage ws-photo-stage--tall"
-        onClick={() => onOpenLightbox(gallery, view === 'bench' ? 0 : 1)}
+        onClick={() => onOpenLightbox(gallery, viewIdx)}
       >
         <img
-          src={view === 'bench' ? PROFILE.media.labBench : PROFILE.media.labDemo}
-          alt={view === 'bench' ? 'Microwave waveguide and horn antenna bench setup' : 'Live laboratory tour waveguide exhibition'}
+          src={activeImg.src}
+          alt={activeImg.caption}
+          style={view === 'team' ? { objectFit: 'contain', background: '#090C11' } : undefined}
         />
       </button>
 
