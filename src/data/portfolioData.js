@@ -190,6 +190,27 @@ export const WORK_SYSTEMS = [
       tags: ['ResNet-50 & Swin', 'Grad-CAM', 'VOSviewer 1.158', 'Presenter ICDSG'],
     },
   },
+  {
+    slug: 'waveguide',
+    num: '06',
+    name: 'Microwave Waveguide',
+    status: 'RF LAB · HORN ANTENNA',
+    theme: 'slate',
+    thumb: asset('media/lab-bench.jpg'),
+    thumb2: asset('media/lab-demo.jpg'),
+    en: {
+      subtitle: 'Waveguide Bench & Horn Antenna Exhibition System',
+      summary:
+        'Operated and demonstrated the Telecommunication Systems laboratory microwave bench at Kampus UPI di Purwakarta, featuring rectangular waveguide sections, twin pyramidal horn antennas, rotary attenuators, micrometer standing-wave carriage, and dual microwave trainer units during the campus Laboratory Tour Exhibition.',
+      tags: ['Rectangular Waveguide', 'Pyramidal Horn', 'Rotary Attenuator', 'Lab Exhibition'],
+    },
+    id: {
+      subtitle: 'Perangkat Microwave Waveguide & Pameran Antena Horn',
+      summary:
+        'Mengoperasikan dan mendemonstrasikan perangkat meja ukur gelombang mikro Laboratorium Sistem Telekomunikasi Kampus UPI di Purwakarta, mencakup jalur rectangular waveguide, antena horn piramidal kembar, atenuator putar, carriage detektor mikrometer, serta unit microwave trainer pada Laboratory Tour Exhibition.',
+      tags: ['Rectangular Waveguide', 'Antena Horn', 'Atenuator Putar', 'Pameran Lab'],
+    },
+  },
 ];
 
 export const PUBLICATIONS = [
@@ -374,7 +395,7 @@ export const COPY = {
     work: {
       eyebrow: 'SELECTED SYSTEMS',
       title: 'Built to measure & ship.',
-      countPill: '05 VERIFIED SYSTEMS',
+      countPill: '06 VERIFIED SYSTEMS',
       chooseLabel: 'CHOOSE A SYSTEM',
       desktop: 'Desktop',
       mobile: 'Mobile',
@@ -382,6 +403,13 @@ export const COPY = {
       openDoi: 'Open DOI ↗',
       rfTabs: { bench: 'Live Pipe', schematic: 'Schematic', photos: 'Lab Photos' },
       rfHint: 'Drag the probe directly along the 30 cm aluminum slot',
+      wgTabs: { bench: 'Bench Hardware', demo: 'Live Exhibition' },
+      wgParts: [
+        { id: 'horns', label: 'Twin Horn Antennas', note: 'Opposed pyramidal horn antennas demonstrating microwave transmission, alignment, and reception across free space.' },
+        { id: 'rail', label: 'Waveguide & Attenuator', note: 'Rectangular metallic waveguide sections with rotary variable attenuator dials controlling signal amplitude.' },
+        { id: 'probe', label: 'Micrometer Carriage', note: 'Precision slotted waveguide detector carriage with vertical micrometer probe for standing-wave profiling.' },
+        { id: 'console', label: 'Microwave Trainers', note: 'Dual laboratory power supply and analog SWR meter consoles driving the transmit and receive benches.' },
+      ],
       tcpIid: 'IID Random',
       tcpGe: 'Gilbert-Elliott Burst',
       tcpLoss: 'Loss Rate',
@@ -574,7 +602,7 @@ export const COPY = {
     work: {
       eyebrow: 'SISTEM PILIHAN',
       title: 'Dirancang untuk diukur & dipakai.',
-      countPill: '05 SISTEM TERVERIFIKASI',
+      countPill: '06 SISTEM TERVERIFIKASI',
       chooseLabel: 'PILIH SISTEM',
       desktop: 'Desktop',
       mobile: 'Mobile',
@@ -582,6 +610,13 @@ export const COPY = {
       openDoi: 'Buka DOI ↗',
       rfTabs: { bench: 'Pipa Live', schematic: 'Skema Alat', photos: 'Foto Lab' },
       rfHint: 'Seret probe langsung di sepanjang slot aluminium 30 cm',
+      wgTabs: { bench: 'Perangkat Bench', demo: 'Pameran Lab' },
+      wgParts: [
+        { id: 'horns', label: 'Antena Horn Kembar', note: 'Sepasang antena horn piramidal berhadapan untuk mendemonstrasikan transmisi, arah pancar, dan penerimaan gelombang mikro.' },
+        { id: 'rail', label: 'Waveguide & Atenuator', note: 'Jalur rectangular waveguide logam dilengkapi dial atenuator putar untuk mengatur pelemahan daya sinyal.' },
+        { id: 'probe', label: 'Carriage Mikrometer', note: 'Probe detektor gelombang berdiri dengan mikrometer vertikal pada jalur slotted waveguide presisi.' },
+        { id: 'console', label: 'Konsol Microwave Trainer', note: 'Dua unit catu daya dan meter SWR analog laboratorium untuk menggerakkan rangkaian pemancar dan penerima.' },
+      ],
       tcpIid: 'IID Acak',
       tcpGe: 'Gilbert-Elliott Burst',
       tcpLoss: 'Tingkat Loss',

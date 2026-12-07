@@ -1778,6 +1778,62 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   color: var(--paper);
 }
 
+.ws-stage--slate {
+  background: #151F33;
+  color: var(--dark-ink);
+  border: 1px solid rgba(109, 163, 255, 0.28);
+}
+
+.ws-stage--slate .ws-seg-group {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ws-stage--slate .ws-seg-btn.is-active {
+  background: var(--paper);
+  color: var(--obsidian);
+}
+
+.ws-stage--slate .ws-screen-chip {
+  border-color: rgba(220, 232, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dark-ink);
+}
+
+.ws-stage--slate .ws-screen-chip.is-active {
+  background: var(--cobalt-bright);
+  border-color: var(--cobalt-bright);
+  color: var(--obsidian);
+}
+
+.wg-stage-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wg-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(9, 12, 17, 0.45);
+  border: 1px solid rgba(109, 163, 255, 0.2);
+}
+
+.wg-part-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wg-part-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--cobalt-muted);
+}
+
 .ws-stage--cobalt .ws-seg-group {
   background: rgba(9, 18, 46, 0.36);
 }

@@ -335,6 +335,81 @@ function TcpStage({ copy }) {
   );
 }
 
+function WaveguideStage({ copy, onOpenLightbox }) {
+  const [view, setView] = useState('bench');
+  const [partIdx, setPartIdx] = useState(0);
+
+  const parts = copy.wgParts ?? [];
+  const activePart = parts[partIdx] ?? parts[0];
+
+  const gallery = [
+    { src: PROFILE.media.labBench, caption: 'Microwave Waveguide Bench, Twin Pyramidal Horn Antennas & Trainer Consoles (UPI Purwakarta)' },
+    { src: PROFILE.media.labDemo, caption: 'Laboratory Tour Exhibition: Live Microwave Waveguide & Horn Antenna Demonstration' },
+  ];
+
+  return (
+    <div className="wg-stage-inner">
+      <div className="ws-subbar">
+        <div className="ws-seg-group">
+          <button
+            type="button"
+            className={`ws-seg-btn ${view === 'bench' ? 'is-active' : ''}`}
+            onClick={() => setView('bench')}
+          >
+            {copy.wgTabs.bench}
+          </button>
+          <button
+            type="button"
+            className={`ws-seg-btn ${view === 'demo' ? 'is-active' : ''}`}
+            onClick={() => setView('demo')}
+          >
+            {copy.wgTabs.demo}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className="ws-text-btn"
+          onClick={() => onOpenLightbox(gallery, view === 'bench' ? 0 : 1)}
+        >
+          {copy.viewGallery}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className="ws-photo-stage ws-photo-stage--tall"
+        onClick={() => onOpenLightbox(gallery, view === 'bench' ? 0 : 1)}
+      >
+        <img
+          src={view === 'bench' ? PROFILE.media.labBench : PROFILE.media.labDemo}
+          alt={view === 'bench' ? 'Microwave waveguide and horn antenna bench setup' : 'Live laboratory tour waveguide exhibition'}
+        />
+      </button>
+
+      {parts.length > 0 && (
+        <div className="wg-inspector">
+          <div className="wg-part-pills" role="tablist" aria-label="Waveguide bench components">
+            {parts.map((part, idx) => (
+              <button
+                key={part.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === partIdx}
+                className={`ws-screen-chip ${idx === partIdx ? 'is-active' : ''}`}
+                onClick={() => setPartIdx(idx)}
+              >
+                0{idx + 1} · {part.label}
+              </button>
+            ))}
+          </div>
+          {activePart && <p className="wg-part-note">{activePart.note}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ChapterWork({ copy, lang, onOpenLightbox }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [rbmDevice, setRbmDevice] = useState('desktop');
@@ -529,6 +604,10 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
               >
                 <img src={PROFILE.media.icdsgRevision} alt="ICDSG 2026 research coordination team" />
               </button>
+            )}
+
+            {system.slug === 'waveguide' && (
+              <WaveguideStage copy={copy} onOpenLightbox={onOpenLightbox} />
             )}
 
             <div className="ws-stage-foot">
