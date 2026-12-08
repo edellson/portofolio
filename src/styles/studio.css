@@ -1577,6 +1577,11 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   align-items: start;
 }
 
+.work-index {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
 .work-index-top {
   display: flex;
   justify-content: space-between;
@@ -1940,7 +1945,7 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 350px;
+  min-height: 300px;
   padding: 12px;
   border-radius: 18px;
   background: rgba(11, 15, 23, 0.05);
@@ -1980,7 +1985,8 @@ html[data-nav-tone='dark'] .nav-menu-btn {
 
 .ws-laptop-bezel img {
   width: 100%;
-  height: auto;
+  max-height: 365px;
+  object-fit: contain;
   display: block;
   background: var(--paper);
 }
@@ -3451,6 +3457,7 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   .madlibs-controls {
     grid-template-columns: 1fr;
   }
+  .work-index,
   .workshop-sticky,
   .wb-card {
     position: static;
