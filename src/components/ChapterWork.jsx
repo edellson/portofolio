@@ -614,27 +614,29 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
             )}
 
             <div className="ws-stage-foot">
-              <div>
-                <span className="mono-micro">
-                  {system.num} · {sysCopy.subtitle}
-                </span>
-                <h3>{system.name}</h3>
-                <p>{sysCopy.summary}</p>
-              </div>
-              <div className="ws-stage-foot-right">
-                <div className="ws-tag-row">
-                  {sysCopy.tags.map((t) => (
-                    <span key={t} className="ws-tag">
-                      {t}
-                    </span>
-                  ))}
+              <div className="ws-stage-foot-top">
+                <div>
+                  <span className="mono-micro">
+                    {system.num} · {sysCopy.subtitle}
+                  </span>
+                  <h3>{system.name}</h3>
                 </div>
-                {system.doi && (
-                  <a href={system.doi} target="_blank" rel="noopener noreferrer" className="ws-doi-link">
-                    {copy.openDoi}
-                  </a>
-                )}
+                <div className="ws-stage-foot-right">
+                  <div className="ws-tag-row">
+                    {sysCopy.tags.map((t) => (
+                      <span key={t} className="ws-tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  {system.doi && (
+                    <a href={system.doi} target="_blank" rel="noopener noreferrer" className="ws-doi-link">
+                      {copy.openDoi}
+                    </a>
+                  )}
+                </div>
               </div>
+              <p className="ws-stage-desc">{sysCopy.summary}</p>
             </div>
           </div>
         </div>

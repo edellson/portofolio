@@ -2194,27 +2194,36 @@ html[data-nav-tone='dark'] .nav-menu-btn {
 
 .ws-stage-foot {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
+  flex-direction: column;
+  gap: 10px;
   padding-top: 14px;
   border-top: 1px solid currentColor;
   border-top-color: color-mix(in srgb, currentColor 18%, transparent);
 }
 
+.ws-stage-foot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .ws-stage-foot h3 {
-  margin: 6px 0;
+  margin: 4px 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.35rem, 2.2vw, 1.8rem);
   letter-spacing: -0.025em;
 }
 
-.ws-stage-foot p {
+.ws-stage-foot p,
+.ws-stage-desc {
   margin: 0;
   font-size: 0.92rem;
-  max-width: 52ch;
-  opacity: 0.88;
+  line-height: 1.55;
+  max-width: none;
+  opacity: 0.9;
 }
 
 .ws-stage-foot-right {
