@@ -213,6 +213,27 @@ export const WORK_SYSTEMS = [
       tags: ['Rectangular Waveguide', 'Antena Horn', 'Atenuator Putar', 'Pameran Lab'],
     },
   },
+  {
+    slug: 'freerider',
+    num: '07',
+    name: 'FreeRider Shield',
+    status: 'STACK 2026 · freerider-shield.vercel.app',
+    theme: 'cobalt',
+    thumb: asset('media/freerider-milestones.png'),
+    thumb2: asset('media/freerider-receipt.png'),
+    en: {
+      subtitle: '3-Layer Proof-of-Contribution Ledger for Academic Group Work',
+      summary:
+        'Built as Team Leader (Product & Architecture) for STACK 2026 by GDGoC ITB: an interactive 6-route Next.js 16 + React 19 + TypeScript prototype that turns individual group-work effort into a 1-page auditable Verified Contribution Receipt with chained SHA-256 logs, Net Text Survival, blind 100-token peer split, and a 90s anti-paste comprehension gate.',
+      tags: ['Next.js 16', 'React 19', 'TypeScript', 'SHA-256 Ledger'],
+    },
+    id: {
+      subtitle: 'Ledger Bukti Kontribusi 3-Lapis untuk Tugas Kelompok Akademik',
+      summary:
+        'Dikembangkan sebagai Team Leader (Product & Architecture) untuk STACK 2026 by GDGoC ITB: prototipe web interaktif 6-rute (Next.js 16 + React 19 + TypeScript) yang mengubah kontribusi tugas kelompok menjadi Verified Contribution Receipt 1 halaman dengan log SHA-256 berantai, Net Text Survival, pembagian 100 token peer buta, dan uji pemahaman 90 detik anti-paste.',
+      tags: ['Next.js 16', 'React 19', 'TypeScript', 'Ledger SHA-256'],
+    },
+  },
 ];
 
 export const PUBLICATIONS = [
