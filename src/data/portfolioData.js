@@ -32,6 +32,9 @@ export const PROFILE = {
     labBench: asset('media/lab-bench.jpg'),
     waveguideAssembly: asset('media/waveguide-assembly.jpg'),
     waveguideTeam: asset('media/waveguide-team.jpg'),
+    iotDashboard: asset('media/iot-dashboard.png'),
+    iotWiring: asset('media/iot-wiring.png'),
+    iotHardware: asset('media/iot-hardware.jpg'),
     pkmCibatu: asset('media/pkm-cibatu.jpg'),
     icdsgRevision: asset('media/icdsg-revision.jpg'),
     slottedDesign: asset('media/slotted-design.jpg'),
@@ -234,6 +237,27 @@ export const WORK_SYSTEMS = [
       tags: ['Next.js 16', 'React 19', 'TypeScript', 'Ledger SHA-256'],
     },
   },
+  {
+    slug: 'iot-feeder',
+    num: '08',
+    name: 'Smart Fish Feeder IoT',
+    status: 'ESP8266 · MQTT · NODE-RED',
+    theme: 'obsidian',
+    thumb: asset('media/iot-dashboard.png'),
+    thumb2: asset('media/iot-wiring.png'),
+    en: {
+      subtitle: 'Automated IoT Fish Feeder with 3-Zone Temp & Telemetry',
+      summary:
+        'Built an automated ornamental fish feeder using NodeMCU ESP8266, HC-SR04 ultrasonic feed-stock monitoring, DS18B20 waterproof 3-zone temperature adaptation, and an MG90S servo valve (0-90 deg), integrated with MQTT, Node-RED Dashboard 2.0, and a Telegram Bot.',
+      tags: ['NodeMCU ESP8266', 'HC-SR04 & DS18B20', 'MQTT + Node-RED', 'Telegram Bot'],
+    },
+    id: {
+      subtitle: 'Pemberi Pakan Ikan Otomatis IoT & Telemetri Real-Time',
+      summary:
+        'Merancang sistem pemberi pakan ikan hias otomatis berbasis NodeMCU ESP8266 dengan sensor ultrasonik HC-SR04 untuk stok pakan, sensor suhu air DS18B20 adaptasi 3-zona, katup servo MG90S (0-90 derajat), serta telemetri MQTT, Node-RED Dashboard 2.0, dan Bot Telegram.',
+      tags: ['NodeMCU ESP8266', 'HC-SR04 & DS18B20', 'MQTT + Node-RED', 'Bot Telegram'],
+    },
+  },
 ];
 
 export const PUBLICATIONS = [
@@ -418,7 +442,7 @@ export const COPY = {
     work: {
       eyebrow: 'SELECTED SYSTEMS',
       title: 'Built to measure & ship.',
-      countPill: '06 VERIFIED SYSTEMS',
+      countPill: '08 VERIFIED SYSTEMS',
       chooseLabel: 'CHOOSE A SYSTEM',
       desktop: 'Desktop',
       mobile: 'Mobile',
@@ -427,6 +451,7 @@ export const COPY = {
       rfTabs: { bench: 'Live Pipe', schematic: 'Schematic', photos: 'Lab Photos' },
       rfHint: 'Drag the probe directly along the 30 cm aluminum slot',
       wgTabs: { bench: 'Bench Hardware', assembly: 'Assembly Kit', demo: 'Live Exhibition', team: 'Lab Team' },
+      iotTabs: { dash: 'Dashboard 2.0', wiring: 'Wiring Diagram', hardware: 'Hardware Build' },
       wgParts: [
         { id: 'horns', label: 'Twin Horn Antennas', note: 'Opposed pyramidal horn antennas demonstrating microwave transmission, alignment, and reception across free space.' },
         { id: 'rail', label: 'Waveguide & Attenuator', note: 'Rectangular metallic waveguide sections with rotary variable attenuator dials controlling signal amplitude.' },
@@ -625,7 +650,7 @@ export const COPY = {
     work: {
       eyebrow: 'SISTEM PILIHAN',
       title: 'Dirancang untuk diukur & dipakai.',
-      countPill: '06 SISTEM TERVERIFIKASI',
+      countPill: '08 SISTEM TERVERIFIKASI',
       chooseLabel: 'PILIH SISTEM',
       desktop: 'Desktop',
       mobile: 'Mobile',
@@ -634,6 +659,7 @@ export const COPY = {
       rfTabs: { bench: 'Pipa Live', schematic: 'Skema Alat', photos: 'Foto Lab' },
       rfHint: 'Seret probe langsung di sepanjang slot aluminium 30 cm',
       wgTabs: { bench: 'Perangkat Bench', assembly: 'Kit Perakitan', demo: 'Pameran Lab', team: 'Tim Lab' },
+      iotTabs: { dash: 'Dashboard 2.0', wiring: 'Diagram Rangkaian', hardware: 'Rakit Fisik' },
       wgParts: [
         { id: 'horns', label: 'Antena Horn Kembar', note: 'Sepasang antena horn piramidal berhadapan untuk mendemonstrasikan transmisi, arah pancar, dan penerimaan gelombang mikro.' },
         { id: 'rail', label: 'Waveguide & Atenuator', note: 'Jalur rectangular waveguide logam dilengkapi dial atenuator putar untuk mengatur pelemahan daya sinyal.' },
