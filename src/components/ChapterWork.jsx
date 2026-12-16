@@ -413,6 +413,59 @@ function WaveguideStage({ copy, onOpenLightbox }) {
   );
 }
 
+function IotFeederStage({ copy, onOpenLightbox }) {
+  const [tab, setTab] = useState('dash');
+
+  const gallery = [
+    { src: PROFILE.media.iotDashboard, caption: 'Node-RED Dashboard 2.0: Real-Time Feed Stock (%), Ultrasonic Distance & Manual Trigger' },
+    { src: PROFILE.media.iotWiring, caption: 'NodeMCU ESP8266 Detailed Wiring: HC-SR04, DS18B20 (4.7k), MG90S Servo & 470uF Capacitors' },
+    { src: PROFILE.media.iotHardware, caption: 'Physical Breadboard & NodeMCU ESP8266 Prototype Assembly' },
+  ];
+
+  const order = ['dash', 'wiring', 'hardware'];
+  const idx = Math.max(0, order.indexOf(tab));
+  const active = gallery[idx];
+
+  return (
+    <div className="wg-stage-inner">
+      <div className="ws-subbar">
+        <div className="ws-seg-group">
+          {order.map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`ws-seg-btn ${tab === key ? 'is-active' : ''}`}
+              onClick={() => setTab(key)}
+            >
+              {copy.iotTabs[key]}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="ws-text-btn"
+          onClick={() => onOpenLightbox(gallery, idx)}
+        >
+          {copy.viewGallery}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className="ws-photo-stage ws-photo-stage--tall"
+        onClick={() => onOpenLightbox(gallery, idx)}
+      >
+        <img
+          src={active.src}
+          alt={active.caption}
+          style={{ objectFit: 'contain', background: '#090C11' }}
+        />
+      </button>
+    </div>
+  );
+}
+
 export function ChapterWork({ copy, lang, onOpenLightbox }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [rbmDevice, setRbmDevice] = useState('desktop');
@@ -611,6 +664,10 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
 
             {system.slug === 'waveguide' && (
               <WaveguideStage copy={copy} onOpenLightbox={onOpenLightbox} />
+            )}
+
+            {system.slug === 'iot-feeder' && (
+              <IotFeederStage copy={copy} onOpenLightbox={onOpenLightbox} />
             )}
 
             <div className="ws-stage-foot">
