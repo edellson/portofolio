@@ -97,16 +97,16 @@ export const WORK_SYSTEMS = [
     thumb: asset('media/rbm-desktop-admin.png'),
     thumb2: asset('media/rbm-mobile-student.jpg'),
     en: {
-      subtitle: 'Multi-Role Web & Android Tutoring Platform',
+      subtitle: 'Team Lead · Multi-Role Web & Android Tutoring Platform',
       summary:
-        'Full-stack platform for Rumah Belajar Matematika Purwakarta with 4 isolated portals (Admin, Tutor, Student, Parent), timed CBT + KaTeX equations, QR camera attendance, hardened Express 5 + parameterized SQLite API, Cloudflare Tunnel HTTPS, and standalone Flutter APK.',
-      tags: ['React 19', 'Express 5 + SQLite', 'Flutter APK', 'JWT / RBAC'],
+        'Led the team building this full-stack platform for Rumah Belajar Matematika Purwakarta with 4 isolated portals (Admin, Tutor, Student, Parent), timed CBT + KaTeX equations, QR camera attendance, hardened Express 5 + parameterized SQLite API, Cloudflare Tunnel HTTPS, and standalone Flutter APK.',
+      tags: ['Team Lead', 'React 19', 'Express 5 + SQLite', 'Flutter APK'],
     },
     id: {
-      subtitle: 'Platform Bimbel & CBT Web + Android Multi-Peran',
+      subtitle: 'Ketua Tim · Platform Bimbel & CBT Web + Android Multi-Peran',
       summary:
-        'Platform full-stack untuk Rumah Belajar Matematika Purwakarta dengan 4 portal terpisah (Admin, Tutor, Siswa, Orang Tua), ujian CBT + rumus KaTeX, presensi QR kamera, API Express 5 + SQLite berparameter, Cloudflare Tunnel HTTPS, dan APK Flutter mandiri.',
-      tags: ['React 19', 'Express 5 + SQLite', 'Flutter APK', 'JWT / RBAC'],
+        'Memimpin tim membangun platform full-stack untuk Rumah Belajar Matematika Purwakarta dengan 4 portal terpisah (Admin, Tutor, Siswa, Orang Tua), ujian CBT + rumus KaTeX, presensi QR kamera, API Express 5 + SQLite berparameter, Cloudflare Tunnel HTTPS, dan APK Flutter mandiri.',
+      tags: ['Ketua Tim', 'React 19', 'Express 5 + SQLite', 'Flutter APK'],
     },
   },
   {
@@ -118,16 +118,16 @@ export const WORK_SYSTEMS = [
     thumb: asset('media/slotted-design.jpg'),
     thumb2: asset('media/slotted-test.jpg'),
     en: {
-      subtitle: 'Coaxial Aluminum Standing-Wave Apparatus',
+      subtitle: 'Team Lead · Coaxial Aluminum Standing-Wave Apparatus',
       summary:
-        'Machined and calibrated from scratch for Transmission Lines: 40 cm aluminum pipe (30 cm slot, 3 cm dia.), copper core, sliding 1N4148 rectifier diode detector probe, and 47 ohm BNC load. Drag the probe right on this stage to inspect measured standing waves.',
-      tags: ['40 cm Coax', '1N4148 Probe', '47 ohm BNC', 'VSWR 1.19-1.35'],
+        'Led the Transmission Lines team to machine and calibrate a 40 cm aluminum coaxial slotted line from scratch (30 cm slot, 3 cm dia.), copper core, sliding 1N4148 rectifier diode detector probe, and 47 ohm BNC load. Drag the probe right on this stage to inspect measured standing waves.',
+      tags: ['Team Lead', '40 cm Coax', '1N4148 Probe', 'VSWR 1.19-1.35'],
     },
     id: {
-      subtitle: 'Alat Ukur Gelombang Berdiri Koaksial 40 cm',
+      subtitle: 'Ketua Tim · Alat Ukur Gelombang Berdiri Koaksial 40 cm',
       summary:
-        'Dirakit dan dikalibrasi mandiri untuk Saluran Transmisi: pipa aluminium 40 cm (slot 30 cm, dia. 3 cm), konduktor tembaga, probe detektor dioda 1N4148 geser, dan beban BNC 47 ohm. Seret probe langsung di panggung ini untuk menguji data terukur.',
-      tags: ['Koaksial 40 cm', 'Probe 1N4148', 'Beban 47 ohm', 'VSWR 1.19-1.35'],
+        'Memimpin tim Saluran Transmisi merakit dan mengkalibrasi pipa aluminium koaksial 40 cm (slot 30 cm, dia. 3 cm), konduktor tembaga, probe detektor dioda 1N4148 geser, dan beban BNC 47 ohm. Seret probe langsung di panggung ini untuk menguji data terukur.',
+      tags: ['Ketua Tim', 'Koaksial 40 cm', 'Probe 1N4148', 'VSWR 1.19-1.35'],
     },
   },
   {
@@ -225,16 +225,16 @@ export const WORK_SYSTEMS = [
     thumb: asset('media/freerider-milestones.png'),
     thumb2: asset('media/freerider-receipt.png'),
     en: {
-      subtitle: '3-Layer Proof-of-Contribution Ledger for Academic Group Work',
+      subtitle: 'Team Leader · 3-Layer Proof-of-Contribution Ledger',
       summary:
         'Built as Team Leader (Product & Architecture) for STACK 2026 by GDGoC ITB: an interactive 6-route Next.js 16 + React 19 + TypeScript prototype that turns individual group-work effort into a 1-page auditable Verified Contribution Receipt with chained SHA-256 logs, Net Text Survival, blind 100-token peer split, and a 90s anti-paste comprehension gate.',
-      tags: ['Next.js 16', 'React 19', 'TypeScript', 'SHA-256 Ledger'],
+      tags: ['Team Leader', 'Next.js 16', 'React 19', 'SHA-256 Ledger'],
     },
     id: {
-      subtitle: 'Ledger Bukti Kontribusi 3-Lapis untuk Tugas Kelompok Akademik',
+      subtitle: 'Ketua Tim · Ledger Bukti Kontribusi 3-Lapis',
       summary:
-        'Dikembangkan sebagai Team Leader (Product & Architecture) untuk STACK 2026 by GDGoC ITB: prototipe web interaktif 6-rute (Next.js 16 + React 19 + TypeScript) yang mengubah kontribusi tugas kelompok menjadi Verified Contribution Receipt 1 halaman dengan log SHA-256 berantai, Net Text Survival, pembagian 100 token peer buta, dan uji pemahaman 90 detik anti-paste.',
-      tags: ['Next.js 16', 'React 19', 'TypeScript', 'Ledger SHA-256'],
+        'Dikembangkan sebagai Ketua Tim (Product & Architecture) untuk STACK 2026 by GDGoC ITB: prototipe web interaktif 6-rute (Next.js 16 + React 19 + TypeScript) yang mengubah kontribusi tugas kelompok menjadi Verified Contribution Receipt 1 halaman dengan log SHA-256 berantai, Net Text Survival, pembagian 100 token peer buta, dan uji pemahaman 90 detik anti-paste.',
+      tags: ['Ketua Tim', 'Next.js 16', 'React 19', 'Ledger SHA-256'],
     },
   },
   {
