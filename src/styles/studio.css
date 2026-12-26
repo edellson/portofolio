@@ -3674,8 +3674,10 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   position: fixed;
   left: 50%;
   bottom: max(14px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  z-index: 590;
+  transform: translate(-50%, 18px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 610;
   width: min(420px, calc(100% - 24px));
   display: flex;
   align-items: center;
@@ -3686,7 +3688,18 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 14px 34px rgba(5, 10, 24, 0.28);
-  transition: background-color 0.32s ease, color 0.32s ease, border-color 0.32s ease;
+  transition:
+    opacity 0.32s var(--ease-expo),
+    transform 0.38s var(--ease-expo),
+    background-color 0.32s ease,
+    color 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.flow-mobile-dock.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
 }
 
 .flow-mobile-dock--light {

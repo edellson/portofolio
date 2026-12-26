@@ -73,6 +73,17 @@ export function App() {
     return () => io.disconnect();
   }, [scrollMode]);
 
+  useEffect(() => {
+    const onHash = () => {
+      const h = window.location.hash.replace('#', '');
+      if (CHAPTERS.some((c) => c.id === h)) {
+        setActiveChapter(h);
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
   // Smooth scroll reading progress in Flow mode (mobile & optional desktop flow)
   useEffect(() => {
     if (scrollMode !== 'flow') return;
@@ -335,7 +346,11 @@ export function App() {
         )}
         {/* FLOATING MOBILE CHAPTER DOCK IN FLOW MODE */}
         {scrollMode === 'flow' && (
-          <div className={`flow-mobile-dock flow-mobile-dock--${currentMeta.tone}`}>
+          <div
+            className={`flow-mobile-dock flow-mobile-dock--${currentMeta.tone} ${
+              activeChapter !== 'home' || flowProgress >= 0.025 ? 'is-visible' : ''
+            }`}
+          >
             <span className="flow-dock-index">
               <i className="flow-dock-dot" aria-hidden="true" />
               {currentMeta.num} / 0{CHAPTERS.length} · {lang === 'id' ? currentMeta.idLabel : currentMeta.en}
