@@ -3529,6 +3529,231 @@ html[data-nav-tone='dark'] .nav-menu-btn {
   }
 }
 
+/* ==========================================================================
+   V5 SILKY MOTION, SCROLL-REVEAL CHOREOGRAPHY & MOBILE FLOW DOCK
+   ========================================================================== */
+
+.ws-stage-anim {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: stageSwap 0.42s var(--ease-expo) both;
+}
+
+.stage-enter > .chapter {
+  animation: chapterEnter 0.48s var(--ease-expo) both;
+}
+
+@keyframes chapterEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll-triggered Staggered Reveal (Mobile Flow + Desktop) */
+.sr-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.988);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.sr-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Ambient Hero Portrait & Contact Aperture Motion (smooth on mobile without hover) */
+.sandwich-portrait img {
+  animation: heroBreathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes heroBreathe {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+.portal-reticle {
+  animation: reticlePulse 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes reticlePulse {
+  from {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+/* Staggered Drawer Row Entrance Wave */
+.studio-drawer .drawer-row {
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity 0.36s var(--ease-expo),
+    transform 0.42s var(--ease-expo),
+    padding-left 0.28s var(--ease-expo),
+    color 0.2s ease;
+}
+
+.studio-drawer.is-open .drawer-row {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.studio-drawer.is-open .drawer-row:nth-child(1) { transition-delay: 60ms; }
+.studio-drawer.is-open .drawer-row:nth-child(2) { transition-delay: 100ms; }
+.studio-drawer.is-open .drawer-row:nth-child(3) { transition-delay: 140ms; }
+.studio-drawer.is-open .drawer-row:nth-child(4) { transition-delay: 180ms; }
+.studio-drawer.is-open .drawer-row:nth-child(5) { transition-delay: 220ms; }
+.studio-drawer.is-open .drawer-row:nth-child(6) { transition-delay: 260ms; }
+.studio-drawer.is-open .drawer-row:nth-child(7) { transition-delay: 300ms; }
+
+/* Tactile Spring Press on Buttons & Folders */
+.folder-row:active,
+.ws-seg-btn:active,
+.ws-screen-chip:active,
+.stone-pill:active,
+.cobalt-pill:active,
+.btn-solid-dark:active,
+.btn-white-pill:active,
+.btn-white-xl:active,
+.cert-frame:active,
+.bento-tile:active {
+  transform: scale(0.975);
+}
+
+/* Thin Flow Scroll Reading Progress Bar */
+.flow-progress-bar {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 615;
+  background: rgba(15, 60, 201, 0.14);
+  pointer-events: none;
+}
+
+.flow-progress-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt-bright) 100%);
+  transition: transform 0.08s linear;
+}
+
+/* Floating Mobile & Flow Chapter Pill Dock */
+.flow-mobile-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 590;
+  width: min(420px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(5, 10, 24, 0.28);
+  transition: background-color 0.32s ease, color 0.32s ease, border-color 0.32s ease;
+}
+
+.flow-mobile-dock--light {
+  background: rgba(11, 15, 23, 0.9);
+  color: #F5F3EE;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.flow-mobile-dock--cobalt {
+  background: rgba(9, 18, 46, 0.9);
+  color: #FFFFFF;
+  border: 1px solid rgba(220, 232, 255, 0.24);
+}
+
+.flow-mobile-dock--dark {
+  background: rgba(15, 60, 201, 0.92);
+  color: #FFFFFF;
+  border: 1px solid rgba(220, 232, 255, 0.28);
+}
+
+.flow-dock-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flow-dock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mustard);
+  flex-shrink: 0;
+  animation: pulseDot 2.1s infinite;
+}
+
+.flow-dock-next {
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.flow-dock-next:active {
+  transform: scale(0.95);
+}
+
+html[data-scroll-mode='flow'] .chapter--contact {
+  padding-bottom: 68px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -3537,5 +3762,9 @@ html[data-nav-tone='dark'] .nav-menu-btn {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .sr-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

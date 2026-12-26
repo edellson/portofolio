@@ -20,6 +20,7 @@ export function App() {
   );
   const [pullProgress, setPullProgress] = useState(0);
   const [pullDir, setPullDir] = useState(0);
+  const [flowProgress, setFlowProgress] = useState(0);
   const [lightbox, setLightbox] = useState({ items: [], index: -1 });
 
   const pullAccumRef = useRef(0);
@@ -71,6 +72,82 @@ export function App() {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [scrollMode]);
+
+  // Smooth scroll reading progress in Flow mode (mobile & optional desktop flow)
+  useEffect(() => {
+    if (scrollMode !== 'flow') return;
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setFlowProgress(Math.max(0, Math.min(1, window.scrollY / max)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [scrollMode]);
+
+  // Smooth scroll-triggered staggered reveals across sections & cards (Mobile + Desktop)
+  useEffect(() => {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const selectors = [
+      '.split-head',
+      '.cap-head-grid',
+      '.trusted-band',
+      '.bento-tile',
+      '.method-card',
+      '.doc-photo-btn',
+      '.work-head',
+      '.folder-row',
+      '.ws-stage',
+      '.pub-row',
+      '.faq-grid',
+      '.about-hero-grid',
+      '.metro-section',
+      '.metro-stop',
+      '.wb-card',
+      '.cert-frame',
+      '.cert-ledger-row',
+      '.portal-center',
+      '.madlibs-quote',
+      '.madlibs-controls',
+    ].join(',');
+
+    const nodes = Array.from(document.querySelectorAll(selectors));
+    if (!nodes.length) return;
+
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((n) => n.classList.add('sr-reveal', 'is-revealed'));
+      return;
+    }
+
+    const vh = window.innerHeight || 900;
+    nodes.forEach((n, idx) => {
+      n.classList.add('sr-reveal');
+      n.style.setProperty('--rv-delay', `${(idx % 5) * 55}ms`);
+      const rect = n.getBoundingClientRect();
+      if (rect.top < vh * 1.02) {
+        n.classList.add('is-revealed');
+      }
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '60px 0px -4% 0px' }
+    );
+
+    nodes.forEach((n) => {
+      if (!n.classList.contains('is-revealed')) io.observe(n);
+    });
+
+    return () => io.disconnect();
+  }, [scrollMode, activeChapter, lang]);
 
   const jumpChapter = useCallback(
     (id) => {
@@ -162,7 +239,7 @@ export function App() {
         copy={copy.nav}
       />
 
-      {/* SCROLL-PULL TENSION INDICATOR */}
+      {/* SCROLL-PULL TENSION INDICATOR OR FLOW READING PROGRESS */}
       {scrollMode === 'chapters' && pullProgress > 0.04 && (
         <div
           className={`pull-indicator ${pullDir > 0 ? 'is-bottom' : 'is-top'}`}
@@ -175,7 +252,13 @@ export function App() {
         </div>
       )}
 
-      <main id="main-stage">
+      {scrollMode === 'flow' && (
+        <div className="flow-progress-bar" aria-hidden="true">
+          <span style={{ transform: `scaleX(${flowProgress.toFixed(4)})` }} />
+        </div>
+      )}
+
+      <main id="main-stage" key={scrollMode === 'chapters' ? activeChapter : 'flow'} className={scrollMode === 'chapters' ? 'stage-enter' : ''}>
         {showChapter('home') && (
           <ChapterHome copy={copy.home} lang={lang} onJumpChapter={jumpChapter} />
         )}
@@ -248,6 +331,24 @@ export function App() {
                 </button>
               )}
             </div>
+          </div>
+        )}
+        {/* FLOATING MOBILE CHAPTER DOCK IN FLOW MODE */}
+        {scrollMode === 'flow' && (
+          <div className={`flow-mobile-dock flow-mobile-dock--${currentMeta.tone}`}>
+            <span className="flow-dock-index">
+              <i className="flow-dock-dot" aria-hidden="true" />
+              {currentMeta.num} / 0{CHAPTERS.length} · {lang === 'id' ? currentMeta.idLabel : currentMeta.en}
+            </span>
+            <button
+              type="button"
+              className="flow-dock-next"
+              onClick={() => jumpChapter(nextMeta ? nextMeta.id : 'home')}
+            >
+              {nextMeta
+                ? `${nextMeta.num} ${lang === 'id' ? nextMeta.idLabel : nextMeta.en} ↓`
+                : `${lang === 'id' ? '01 BERANDA' : '01 HOME'} ↑`}
+            </button>
           </div>
         )}
       </main>

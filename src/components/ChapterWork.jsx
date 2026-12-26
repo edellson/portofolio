@@ -556,6 +556,7 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
 
           {/* RIGHT: PER-PROJECT CHROMATIC MORPHING STAGE CARD */}
           <div className={`ws-stage ws-stage--${system.theme}`} role="tabpanel">
+            <div key={system.slug} className="ws-stage-anim">
             {system.slug === 'rbm' && (
               <div className="rbm-ws-wrap">
                 <div className="ws-subbar">
@@ -694,6 +695,7 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
                 </div>
               </div>
               <p className="ws-stage-desc">{sysCopy.summary}</p>
+            </div>
             </div>
           </div>
         </div>
