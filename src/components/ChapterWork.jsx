@@ -466,6 +466,71 @@ function IotFeederStage({ copy, onOpenLightbox }) {
   );
 }
 
+function FreeRiderStage({ copy, onOpenLightbox }) {
+  const [tab, setTab] = useState('milestones');
+
+  const screens = [
+    {
+      id: 'milestones',
+      url: 'freerider-shield.vercel.app/milestones',
+      src: PROFILE.media.freeriderMilestones,
+      caption: 'FreeRider Shield: Weighted Chapter Contracts, Overdue Takeover & SHA-256 Ledger',
+    },
+    {
+      id: 'receipt',
+      url: 'freerider-shield.vercel.app/receipt',
+      src: PROFILE.media.freeriderReceipt,
+      caption: 'FreeRider Shield: 1-Page Auditable Verified Contribution Receipt & Peer Token Split',
+    },
+  ];
+
+  const idx = tab === 'milestones' ? 0 : 1;
+  const current = screens[idx];
+
+  return (
+    <div className="wg-stage-inner">
+      <div className="ws-subbar">
+        <div className="ws-seg-group">
+          {screens.map((sc) => (
+            <button
+              key={sc.id}
+              type="button"
+              className={`ws-seg-btn ${tab === sc.id ? 'is-active' : ''}`}
+              onClick={() => setTab(sc.id)}
+            >
+              {copy.freeriderTabs[sc.id]}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="ws-text-btn"
+          onClick={() => onOpenLightbox(screens, idx)}
+        >
+          {copy.viewGallery}
+        </button>
+      </div>
+
+      <div className="ws-device-stage">
+        <button
+          type="button"
+          className="ws-laptop-bezel"
+          onClick={() => onOpenLightbox(screens, idx)}
+        >
+          <div className="ws-bezel-bar">
+            <span className="ws-dots" aria-hidden="true">
+              <i /><i /><i />
+            </span>
+            <span className="mono-micro">{current.url}</span>
+          </div>
+          <img src={current.src} alt={current.caption} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function ChapterWork({ copy, lang, onOpenLightbox }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [rbmDevice, setRbmDevice] = useState('desktop');
@@ -667,6 +732,10 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
               <WaveguideStage copy={copy} onOpenLightbox={onOpenLightbox} />
             )}
 
+            {system.slug === 'freerider' && (
+              <FreeRiderStage copy={copy} onOpenLightbox={onOpenLightbox} />
+            )}
+
             {system.slug === 'iot-feeder' && (
               <IotFeederStage copy={copy} onOpenLightbox={onOpenLightbox} />
             )}
@@ -690,6 +759,11 @@ export function ChapterWork({ copy, lang, onOpenLightbox }) {
                   {system.doi && (
                     <a href={system.doi} target="_blank" rel="noopener noreferrer" className="ws-doi-link">
                       {copy.openDoi}
+                    </a>
+                  )}
+                  {system.liveUrl && (
+                    <a href={system.liveUrl} target="_blank" rel="noopener noreferrer" className="ws-doi-link">
+                      {copy.openLive}
                     </a>
                   )}
                 </div>
